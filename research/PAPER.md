@@ -82,3 +82,7 @@ Evidence supports initial corpus packaging and task-specific evaluation, not com
 9. La, D.-D., Tran, T.-B., Du, N.-H., Dang, N.-H., Phung, T.-N., & Tran, V.-K. (2026). PAP_NER: A large-scale vietnamese administrative named entity recognition corpus and hybrid deep learning architecture. PLOS ONE, 21(7), e0353166. https://doi.org/10.1371/journal.pone.0353166
 10. La et al. (2026). PAP_NER [Data set]. Zenodo. https://doi.org/10.5281/zenodo.18044019
 11. Ngo-Hoàng, D.-L. (2026). Vcorplus-20M (v1.0.0) [Data set and software]. GitHub. https://github.com/xulytiengviet/Vcorplus
+
+## v2.0 — Reference implementation and standardization working draft (2026-12-07)
+
+The research claim is narrowed to a sentence-level interoperable core. VLRIF is a proposed framework name; Open-9 is a working draft; VLIR v2.0 has a JSON schema, source-specific PAP/UD-basic adapters, and runtime checks. 20 requirement IDs are defined; 20/20 fixture tests passed in the JavaScript isolate using the same function definitions published in core/vlir.mjs. This does not establish full conformance, Node matrix CI success, global uniqueness, source byte integrity beyond CLI checks, or a second independent implementation. L7/L8 annotations are explicitly unsupported. The prior v1 corpus and prior B1 results are unchanged; no fresh B2/B3 experiment or neural training was performed. See [review response](REVIEW-RESPONSE-v2.md), [working draft](../spec/VLRIF-WD.md), [test evidence](../conformance/reference-fixtures.json), and [government brief](GOVERNMENT-BRIEF-v2.md).
