@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Ghi công Vcorplus và các tác giả của từng nguồn dữ liệu khi sử dụng."
+title: "Vcorplus-20M"
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-07"
+authors:
+  - family-names: "Ngo-Hoàng"
+    given-names: "Dai-Long"
+    alias: "Long Ngo"
+repository-code: "https://github.com/xulytiengviet/Vcorplus"
+abstract: "Kho ngữ liệu tiếng Việt theo đoạn, có tách từ, nguồn gốc, giấy phép và tập đánh giá tách theo tài liệu."

@@ -306,6 +306,10 @@ func TestAFetchGoesThroughTheNameCache(t *testing.T) {
 	})
 	names := NewNames(NameOptions{Resolver: dns.resolver()})
 	c := NewClient(TransportOptions{Names: names}, 0)
+	// The name below is served by the test DNS and belongs to the loopback server.
+	for _, transport := range c.Transport.(*Fleet).shards {
+		transport.Proxy = nil
+	}
 
 	for i := range 10 {
 		// A fresh connection every time, which is the case the cache is for:

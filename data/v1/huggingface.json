@@ -1,0 +1,13 @@
+{
+  "bpe_vocabulary": 1024,
+  "encoded_test_rows": 64,
+  "fivegram_windows": 109570,
+  "result": "PASS",
+  "rows": {
+    "test": 7297,
+    "train": 365222,
+    "validation": 7683
+  },
+  "train_sample_rows": 2048,
+  "trigram_windows": 120246
+}

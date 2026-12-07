@@ -32,3 +32,9 @@ cover.out
 *.swp
 .idea/
 .vscode/
+
+# Rebuild caches and temporary output of Vcorplus
+/.vcor-cache/
+/.vcor-build-*/
+/data/.vcor-build-*/
+/corpus20/__pycache__/

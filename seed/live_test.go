@@ -2,11 +2,15 @@ package seed
 
 import (
 	"context"
+	"encoding/binary"
 	"errors"
+	"io"
 	"net"
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/net/dns/dnsmessage"
 )
 
 // listen opens a real listener on loopback and returns its port, so the probe
@@ -102,10 +106,37 @@ func TestASecondPortIsTriedWhenTheFirstRefuses(t *testing.T) {
 	}
 }
 
+// negativeDNS returns an NXDOMAIN answer for the test lookup, including on
+// builders whose system resolver is offline. net.Pipe uses TCP DNS framing.
+func negativeDNS(_ context.Context, _, _ string) (net.Conn, error) {
+	client, server := net.Pipe()
+	go func() {
+		defer func() { _ = server.Close() }()
+		var size uint16
+		if binary.Read(server, binary.BigEndian, &size) != nil {
+			return
+		}
+		query := make([]byte, size)
+		var message dnsmessage.Message
+		if _, err := io.ReadFull(server, query); err != nil || message.Unpack(query) != nil {
+			return
+		}
+		message.Response = true
+		message.RCode = dnsmessage.RCodeNameError
+		reply, err := message.Pack()
+		if err == nil {
+			frame := binary.BigEndian.AppendUint16(nil, uint16(len(reply)))
+			_, _ = server.Write(append(frame, reply...))
+		}
+	}()
+	return client, nil
+}
+
 func TestAHostWhoseNameDoesNotResolveIsNotProbedFurther(t *testing.T) {
 	got, err := Probe(t.Context(), []string{"nothing.invalid"}, ProbeOptions{
-		Timeout: 2 * time.Second,
-		Rest:    -1,
+		Resolver: &net.Resolver{PreferGo: true, Dial: negativeDNS},
+		Timeout:  2 * time.Second,
+		Rest:     -1,
 	})
 	if err != nil {
 		t.Fatalf("Probe: %v", err)

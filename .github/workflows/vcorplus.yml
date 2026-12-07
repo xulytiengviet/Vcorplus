@@ -1,0 +1,83 @@
+name: Vcorplus corpus
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'corpus20/**'
+      - 'cmd/vcor-filter/**'
+      - 'data/v1/**'
+      - 'cover/**'
+      - 'mill/**'
+      - 'sift/**'
+      - 'normalize/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/vcorplus.yml'
+  pull_request:
+    paths:
+      - 'corpus20/**'
+      - 'cmd/vcor-filter/**'
+      - 'data/v1/**'
+      - 'cover/**'
+      - 'mill/**'
+      - 'sift/**'
+      - 'normalize/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/vcorplus.yml'
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: 'Rebuild from pinned upstreams and verify the full segmentation'
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+      - run: go test ./cmd/vcor-filter
+      - run: python -m unittest discover -s corpus20 -p 'test_*.py'
+      - run: python corpus20/verify.py data/v1
+      - name: Compare deep audit with the current manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("data/v1")
+          audit = json.loads((root / "audit.json").read_bytes())
+          assert audit["result"] == "PASS" and audit["mode"] == "deep"
+          assert audit["manifest_sha256"] == hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest()
+          PY
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        if: inputs.rebuild
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Rebuild, resegment and compare every uncompressed shard
+        if: inputs.rebuild
+        run: |
+          python -m pip install -r corpus20/requirements.txt
+          go build -o dist-filter ./cmd/vcor-filter
+          python corpus20/build.py --filter ./dist-filter --out dist/v1
+          python corpus20/verify.py dist/v1 --deep --filter ./dist-filter
+          python corpus20/check_boundaries.py --report dist/word-boundaries.json
+          diff -u data/v1/word-boundaries.json dist/word-boundaries.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def content(root):
+              m = json.loads((Path(root) / "manifest.json").read_bytes())
+              return {f["path"]: f["jsonl_sha256"] for f in m["files"]}
+          assert content("data/v1") == content("dist/v1")
+          PY

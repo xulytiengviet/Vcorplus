@@ -1,0 +1,29 @@
+{
+  "metric": "micro lexical word-span F1; all sentences, zero matches if surfaces differ",
+  "reference": "fa7130860b65db9db342542c51dc57badd30fa9e",
+  "segmenter": "62bbc58fe5d113c898eae112656be97dcf50b3a0",
+  "splits": {
+    "dev": {
+      "aligned_sentences": 1018,
+      "exact_sentences": 692,
+      "matched_words": 19052,
+      "micro_f1": 0.852782,
+      "precision": 0.851068,
+      "predicted_words": 22386,
+      "recall": 0.854503,
+      "reference_words": 22296,
+      "sentences": 1123
+    },
+    "test": {
+      "aligned_sentences": 775,
+      "exact_sentences": 677,
+      "matched_words": 9320,
+      "micro_f1": 0.9417,
+      "precision": 0.942557,
+      "predicted_words": 9888,
+      "recall": 0.940844,
+      "reference_words": 9906,
+      "sentences": 800
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "sources": {
+    "uvw": {
+      "dataset": "undertheseanlp/UVW-2026",
+      "revision": "a0a79294e4568137e25828bb3f2a4cde8546e1fb",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidence": "https://huggingface.co/datasets/undertheseanlp/UVW-2026/blob/a0a79294e4568137e25828bb3f2a4cde8546e1fb/README.md",
+      "domain": "encyclopedia"
+    },
+    "tatoeba": {
+      "dataset": "Tatoeba Vietnamese detailed export",
+      "revision": "2026-12-05",
+      "license": "CC-BY-2.0-FR",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "evidence": "https://tatoeba.org/en/downloads",
+      "domain": "example_sentences"
+    },
+    "kubernetes": {
+      "dataset": "kubernetes/website",
+      "revision": "ee8a16e892f40c5da58832f70c85c5cc31f852ca",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "https://github.com/kubernetes/website/blob/ee8a16e892f40c5da58832f70c85c5cc31f852ca/LICENSE",
+      "domain": "technical_documentation"
+    },
+    "vie1934": {
+      "dataset": "BibleNLP/ebible vie1934",
+      "revision": "2bde52b4c2cfd7056cf4ed07c48969647df79744",
+      "license": "Public Domain",
+      "evidence": "https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licenses/vie-vie1934-copr.htm",
+      "domain": "historical_religious_text"
+    }
+  },
+  "tools": {
+    "gao": {
+      "revision": "653c19f1bca75e7e4c47c8278bec4cc7d2ff4c42",
+      "source": "https://github.com/tamnd/gao",
+      "license": "MIT"
+    },
+    "vncorenlp": {
+      "revision": "62bbc58fe5d113c898eae112656be97dcf50b3a0",
+      "source": "https://github.com/vncorenlp/VnCoreNLP",
+      "license": "GPL-3.0-or-later"
+    }
+  },
+  "evaluation_only": {
+    "ud_vtb": {
+      "revision": "fa7130860b65db9db342542c51dc57badd30fa9e",
+      "source": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB",
+      "splits": [
+        "dev",
+        "test"
+      ]
+    }
+  },
+  "files": {
+    "uvw-train.parquet": {
+      "url": "https://huggingface.co/datasets/undertheseanlp/UVW-2026/resolve/a0a79294e4568137e25828bb3f2a4cde8546e1fb/train.parquet?download=true",
+      "sha256": "524374d40fc7b25501c9d3c7420d9d6f41973d24476418523d3f0536a8c955f2",
+      "bytes": 608316204
+    },
+    "k8s.tar.gz": {
+      "url": "https://codeload.github.com/kubernetes/website/tar.gz/ee8a16e892f40c5da58832f70c85c5cc31f852ca",
+      "sha256": "14d234cc6579785d1b7c0dc7e161f31aae61df5b37e8cf12dfceaa55c91193fc",
+      "bytes": 344053818
+    },
+    "tatoeba.tsv.bz2": {
+      "url": "https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences_detailed.tsv.bz2",
+      "sha256": "fe7baa395aac3c5930e5d8afa7f05790e6e647af3edc2acc84e75ec3b49e6563",
+      "bytes": 641719,
+      "vendored": "vendor-input/tatoeba-vie-20261205.tsv.bz2"
+    },
+    "vie1934.txt": {
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/vie-vie1934.txt",
+      "sha256": "48bde2353f2150c64811bb48386dfc8e2d45e23761dc0a49424bb184279448a4",
+      "bytes": 5108005
+    },
+    "vref.txt": {
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt",
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845",
+      "bytes": 389928
+    },
+    "VnCoreNLP-1.2.jar": {
+      "url": "https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/62bbc58fe5d113c898eae112656be97dcf50b3a0/VnCoreNLP-1.2.jar",
+      "sha256": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793",
+      "bytes": 27412703
+    },
+    "models/wordsegmenter/vi-vocab": {
+      "url": "https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/62bbc58fe5d113c898eae112656be97dcf50b3a0/models/wordsegmenter/vi-vocab",
+      "sha256": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5",
+      "bytes": 526544
+    },
+    "models/wordsegmenter/wordsegmenter.rdr": {
+      "url": "https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/62bbc58fe5d113c898eae112656be97dcf50b3a0/models/wordsegmenter/wordsegmenter.rdr",
+      "sha256": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06",
+      "bytes": 128508
+    },
+    "vi_vtb-ud-dev.conllu": {
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Vietnamese-VTB/fa7130860b65db9db342542c51dc57badd30fa9e/vi_vtb-ud-dev.conllu",
+      "sha256": "0b779257b9225575b3b30e15d64cc4ef9945a77f8cceb9f92d794b483a2752dd",
+      "bytes": 1232268
+    },
+    "vi_vtb-ud-test.conllu": {
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Vietnamese-VTB/fa7130860b65db9db342542c51dc57badd30fa9e/vi_vtb-ud-test.conllu",
+      "sha256": "abc1b0ea98661bbb494a8c0da123ba2fe1a3ef71322c380fe66468884d9b4285",
+      "bytes": 538633
+    }
+  }
+}

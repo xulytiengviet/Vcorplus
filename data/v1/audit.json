@@ -1,0 +1,19 @@
+{
+  "documents": 98125,
+  "documents_in_multiple_splits": 0,
+  "duplicate_content_ids": 0,
+  "manifest_sha256": "50a66f01521b5384aae5275b1fb32f87d9b7ea3fd5278d2df4f0a38a2d9a0bf5",
+  "mode": "deep",
+  "records": 380202,
+  "rejected_by_language_pii_or_dedup": 0,
+  "result": "PASS",
+  "segmentation_mismatches": 0,
+  "sentences": 980211,
+  "shards": 81,
+  "shared_sentences_at_least_10_words": 0,
+  "sources_lock_sha256": "564054c37c8a9da4da6c4d4929d6a38df9bd48f5e1aec69147a7e5126bce96c9",
+  "space_units": 26868427,
+  "ud_heldout_sentence_hashes": 1914,
+  "ud_vtb_dev_test_overlap": 0,
+  "words": 20000000
+}
