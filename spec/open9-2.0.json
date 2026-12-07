@@ -1,0 +1,164 @@
+{
+  "id": "VLRIF/Open-9",
+  "version": "2.0.0",
+  "status": "working-draft",
+  "profile": "VLIR core reference preview",
+  "scope": "written Vietnamese; sentence-level PAP_NER and basic integer-ID CoNLL-U; no formal standard status",
+  "normative_language": {
+    "MUST": "mandatory for this proposed profile",
+    "SHOULD": "recommended with documented exception",
+    "MAY": "optional"
+  },
+  "requirements": [
+    {
+      "id": "VLR-001",
+      "layer": 0,
+      "level": "MUST",
+      "requirement": "Version schema 2.0.0 and declare scope; reject unsupported version.",
+      "evidence": "Core fixture validator"
+    },
+    {
+      "id": "VLR-002",
+      "layer": 0,
+      "level": "MUST",
+      "requirement": "Separate record/document identity from payload digest; caller assigns stable IDs.",
+      "evidence": "Core validates presence; global uniqueness not tested"
+    },
+    {
+      "id": "VLR-003",
+      "layer": 0,
+      "level": "MUST",
+      "requirement": "Preserve source payload, source identity, revision, locator and license; SHA-256 of raw input bytes must be verified at ingestion.",
+      "evidence": "CLI verifies bytes; core validates hash syntax; fixture round-trip"
+    },
+    {
+      "id": "VLR-004",
+      "layer": 0,
+      "level": "MUST",
+      "requirement": "Declare annotation arrays; do not imply unknown annotations are complete.",
+      "evidence": "Core validates required arrays"
+    },
+    {
+      "id": "L1-001",
+      "layer": 1,
+      "level": "MUST",
+      "requirement": "Declare NFC and Unicode code point offset, half-open [start,end); UTF-8 input without BOM for CLI profile.",
+      "evidence": "CLI decoding and core fixture"
+    },
+    {
+      "id": "L1-002",
+      "layer": 1,
+      "level": "MUST",
+      "requirement": "Reject unpaired surrogates; normalized text must be NFC; do not normalize source_payload.",
+      "evidence": "Core fixture; Unicode official suite pending"
+    },
+    {
+      "id": "L2-001",
+      "layer": 2,
+      "level": "MUST",
+      "requirement": "Declare language/script values from supported profile; no inference from Han alone.",
+      "evidence": "Metadata only; LID accuracy pending"
+    },
+    {
+      "id": "L3-001",
+      "layer": 3,
+      "level": "MUST",
+      "requirement": "Unique token IDs per record.",
+      "evidence": "Core fixture"
+    },
+    {
+      "id": "L3-002",
+      "layer": 3,
+      "level": "MUST",
+      "requirement": "Ordered non-overlapping token spans within normalized text.",
+      "evidence": "Core validator"
+    },
+    {
+      "id": "L3-003",
+      "layer": 3,
+      "level": "MUST",
+      "requirement": "Token form equals normalized text span exactly.",
+      "evidence": "Core fixture"
+    },
+    {
+      "id": "L4-001",
+      "layer": 4,
+      "level": "MUST",
+      "requirement": "POS refers to existing token; retain namespace and original label.",
+      "evidence": "PAP/UD adapters; no cross-tagset conversion"
+    },
+    {
+      "id": "L4-002",
+      "layer": 4,
+      "level": "MUST",
+      "requirement": "UD:UPOS tag belongs to the 17-tag set.",
+      "evidence": "Core validator"
+    },
+    {
+      "id": "L5-001",
+      "layer": 5,
+      "level": "MUST",
+      "requirement": "Basic dependency heads resolve; no self loops; preserve relation.",
+      "evidence": "UD basic subset"
+    },
+    {
+      "id": "L5-002",
+      "layer": 5,
+      "level": "MUST",
+      "requirement": "When basic tree supplied it must have all tokens and one root.",
+      "evidence": "Core fixture"
+    },
+    {
+      "id": "L5-003",
+      "layer": 5,
+      "level": "MUST",
+      "requirement": "No cycles or disconnected basic nodes.",
+      "evidence": "Core fixture"
+    },
+    {
+      "id": "L6-001",
+      "layer": 6,
+      "level": "MUST",
+      "requirement": "Entity spans are bounded; namespace and type required; do not silently collapse schema.",
+      "evidence": "Core validator"
+    },
+    {
+      "id": "L6-002",
+      "layer": 6,
+      "level": "MUST",
+      "requirement": "PAP_NER types CQ/VBPL/ĐT/NG/SL; strict BIO by default in VLIR adapter; any repair explicit and logged.",
+      "evidence": "Core fixture"
+    },
+    {
+      "id": "L7-001",
+      "layer": 7,
+      "level": "MUST",
+      "requirement": "Core profile rejects nonempty semantic annotation until normative extension released.",
+      "evidence": "Core negative fixture; no semantic implementation"
+    },
+    {
+      "id": "L8-001",
+      "layer": 8,
+      "level": "MUST",
+      "requirement": "Core profile rejects nonempty alignment until normative extension released.",
+      "evidence": "Core validator; no alignment implementation"
+    },
+    {
+      "id": "L9-001",
+      "layer": 9,
+      "level": "MUST",
+      "requirement": "Declare split; maintain external split and licensing in dataset registry; no implicit train/test merge.",
+      "evidence": "Core split validation; cross-record governance separate"
+    }
+  ],
+  "unsupported": [
+    "full corpus adapters CLC VTB/VCor, VGT-20M",
+    "UD multiword and empty nodes as structured annotations",
+    "L7 semantic and L8 alignment annotation",
+    "cross-record identifier uniqueness and data quality",
+    "LID/POS/parsing model evaluation",
+    "independent implementation"
+  ],
+  "compatibility": "v1 data immutable; v2 schema not a drop-in replacement; no lossless claim for reconstructed text or arbitrary encodings",
+  "standards": "informative mapping only; clause-level evaluation pending"
+}
