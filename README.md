@@ -13,6 +13,12 @@
 
 Đơn vị công bố là token VnCoreNLP chứa ít nhất một chữ cái Unicode. Chẳng hạn, `Việt_Nam` tính là một từ. So với ranh giới từ của UD Vietnamese VTB, micro-F1 đạt 94,17% trên 800 câu test và 85,28% trên 1.123 câu dev. Mỗi bản ghi có nguyên văn đã chuẩn hóa, dạng tách từ, số từ, URL, tác giả/nguồn ghi công và giấy phép.
 
+## Vcorplus Open-9 — hợp đồng 9 tầng
+
+[Dashboard Open-9](https://xulytiengviet.github.io/Vcorplus/) · [Báo cáo tự đánh giá 20M](corpus20/OPEN9-REPORT.md) · [Hợp đồng máy đọc](corpus20/open9.json) · [Kiểm tra metadata](corpus20/open9_check.py).
+
+Open-9 là profile nội bộ tham chiếu Unicode, MAF, UD và SemAF, không phải ISO 9 hoặc chứng nhận ISO. Dữ liệu 1.0.0 không thay đổi. L4–L8 chưa phát hành chú giải gold; benchmark hiện tại chỉ đo ranh giới từ. Chạy `python corpus20/open9_check.py` để kiểm tra nhất quán metadata trước khi dùng verifier toàn bộ shard.
+
 ## Đọc và kiểm tra
 
 ```shell
