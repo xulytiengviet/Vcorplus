@@ -886,3 +886,52 @@ func waitFor(t *testing.T, cond func() bool) {
 	}
 	t.Fatal("timed out waiting for the sink to catch up")
 }
+
+
+// Force the exact interleaving that used to let a new part overtake the
+// backlog: the hub refuses the head on its retry and then recovers.
+func TestBacklogHeadIsABarrierAcrossRecovery(t *testing.T) {
+	dir := t.TempDir()
+	d, ok := store.Lookup(KeptRepo)
+	if !ok {
+		t.Fatal("missing kept dataset")
+	}
+	var calls, accepted []string
+	refusals := 2
+	s := &Sink{o: SinkOptions{Dir: dir, Push: func(_ store.Dataset, _, path string) error {
+		calls = append(calls, path)
+		if refusals > 0 {
+			refusals--
+			return errors.New("temporary refusal")
+		}
+		accepted = append(accepted, path)
+		return nil
+	}}}
+	part := func(path string) upload {
+		local := filepath.Join(dir, path)
+		if err := os.WriteFile(local, []byte("x"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return upload{dataset: d, local: local, path: path, file: store.PartFile{Path: path, Bytes: 1}}
+	}
+	first, second := part("00000.parquet"), part("00001.parquet")
+	s.attempt(first) // first refusal
+	s.drain()        // retry also refused; hub recovers immediately after this
+	s.attempt(second)
+	if len(calls) != 2 || len(accepted) != 0 || s.Stats().Held != 2 {
+		t.Fatalf("new part bypassed held head: calls=%v accepted=%v held=%d", calls, accepted, s.Stats().Held)
+	}
+	s.drain()
+	if strings.Join(accepted, ",") != "00000.parquet,00001.parquet" {
+		t.Fatalf("not FIFO: %v", accepted)
+	}
+	st := s.Stats()
+	if st.Held != 0 || st.HeldBytes != 0 || st.Pushed != 2 || st.Freed != 2 {
+		t.Fatalf("backlog accounting: %+v", st)
+	}
+	for _, u := range []upload{first, second} {
+		if _, err := os.Stat(u.local); !os.IsNotExist(err) {
+			t.Fatalf("accepted part not removed: %s: %v", u.local, err)
+		}
+	}
+}
