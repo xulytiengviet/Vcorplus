@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "datasets": [
+    {
+      "id": "Vcorplus-20M",
+      "version": "1.0.0",
+      "status": "published",
+      "license": "per-record",
+      "manifest": "data/v1/manifest.json",
+      "source_lock": "corpus20/sources.lock.json",
+      "quality": "Silver (automatic segmentation; internal label)"
+    },
+    {
+      "id": "PAP_NER",
+      "version": "Zenodo 18044019",
+      "status": "external-linked; uploaded input hashes recorded, Zenodo byte identity unverified",
+      "license": "CC-BY-4.0",
+      "registry": "pap_ner/registry.json",
+      "doi": "10.5281/zenodo.18044019"
+    },
+    {
+      "id": "UD-Vietnamese-VTB",
+      "version": "fa7130860b65db9db342542c51dc57badd30fa9e",
+      "status": "evaluation only",
+      "source": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB",
+      "license": "verify pinned upstream before redistribution"
+    },
+    {
+      "id": "CLC-VTB",
+      "status": "reference-only; ingestion blocked pending source access/license"
+    },
+    {
+      "id": "CLC-VCor",
+      "status": "reference-only; ingestion blocked pending source access/license"
+    },
+    {
+      "id": "VGT-20M",
+      "status": "proposed GOLD; artifacts not verified; ingestion blocked"
+    }
+  ]
+}
