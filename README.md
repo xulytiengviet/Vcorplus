@@ -4,6 +4,8 @@
 
 VTB + VCor + VGT-20M là phương trình định vị tri thức mục tiêu, không phải phép cộng dữ liệu đã nhập. CLC VTB/VCor là tham chiếu lịch sử ngoài; VGT-20M là đề án GOLD chưa xác minh đầy đủ; bản 20M hiện hữu độc lập với PAP_NER. Tổng quan chọn lọc, chưa phải systematic review. Mã MIT, Long Ngo phát triển; giữ giấy phép và ghi công nguồn.
 
+[Bản thảo IMRaD](research/PAPER.md) · [Trang bài báo](https://xulytiengviet.github.io/Vcorplus/) · [Developer Lab](https://xulytiengviet.github.io/Vcorplus/developer.html).
+
 ## Vcorplus-20M v1
 
 **20 triệu từ tiếng Việt đã tách từ**, do **Dai-Long Ngo-Hoàng (Long Ngo)** phát triển. Bản 1.0.0 gồm 380.202 đoạn từ 98.125 tài liệu nguồn, tổng cộng 980.211 câu do VnCoreNLP xác định. Toàn bộ dữ liệu nằm trong kho, ở định dạng JSONL UTF-8 nén gzip. Đọc hoặc kiểm tra số liệu chỉ cần Python 3.11 trở lên.
