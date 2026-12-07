@@ -19,6 +19,12 @@
 
 Open-9 là profile nội bộ tham chiếu Unicode, MAF, UD và SemAF, không phải ISO 9 hoặc chứng nhận ISO. Dữ liệu 1.0.0 không thay đổi. L4–L8 chưa phát hành chú giải gold; benchmark hiện tại chỉ đo ranh giới từ. Chạy `python corpus20/open9_check.py` để kiểm tra nhất quán metadata trước khi dùng verifier toàn bộ shard.
 
+## Đối sánh PAP_NER — NLP hành chính công
+
+[Dashboard đối sánh](https://xulytiengviet.github.io/Vcorplus/#comparison) · [PAP_NER trên Zenodo](https://zenodo.org/records/18044019) · [Registry SHA-256](pap_ner/registry.json) · [Bộ benchmark MIT](pap_ner/pap_benchmark.py) · [Báo cáo](pap_ner/README.md).
+
+Phát triển tích hợp: Dai-Long Ngo-Hoàng (Long Ngo). PAP_NER do La và cộng sự công bố theo CC BY 4.0; mã Vcorplus MIT, giữ ghi công Gạo. 162.801 câu chuyên miền độc lập với 20M từ v1. Baseline chạy trên tệp người dùng cung cấp đạt strict Micro-F1 91,78% test; chưa đạt PhoBERT-CRF 97,95% công bố. Tải dữ liệu gốc từ Zenodo và đối chiếu hash; không tuyên bố byte-identical trước khi kiểm chứng.
+
 ## Đọc và kiểm tra
 
 ```shell
