@@ -887,7 +887,6 @@ func waitFor(t *testing.T, cond func() bool) {
 	t.Fatal("timed out waiting for the sink to catch up")
 }
 
-
 // Force the exact interleaving that used to let a new part overtake the
 // backlog: the hub refuses the head on its retry and then recovers.
 func TestBacklogHeadIsABarrierAcrossRecovery(t *testing.T) {
