@@ -6,6 +6,19 @@ VTB + VCor + VGT-20M là phương trình định vị tri thức mục tiêu, kh
 
 [Bản thảo IMRaD](research/PAPER.md) · [Trang bài báo](https://xulytiengviet.github.io/Vcorplus/) · [Developer Lab](https://xulytiengviet.github.io/Vcorplus/developer.html).
 
+## v2.0 — reference preview / working draft
+
+VLRIF/Open-9, VLIR schema và runtime PAP_NER / UD-basic. 20 requirement IDs; 20/20 fixture JS chạy trong isolate, chưa xác nhận Node CI đa nền tảng. Không phải chứng nhận TCVN/ISO. Dữ liệu v1 bất biến.
+
+[Đặc tả](spec/VLRIF-WD.md) · [Schema](schemas/vlir-2.0.schema.json) · [Registry](registry/datasets.json) · [Giải trình](research/REVIEW-RESPONSE-v2.md) · [Báo cáo Chính phủ](research/GOVERNMENT-BRIEF-v2.md).
+
+```sh
+node conformance/test.mjs
+node core/cli.mjs pap sentence.txt metadata.json
+```
+
+CLI requires provenance.sha256 of the input UTF-8 bytes and metadata record_id/document_id/source. See spec for scope. CLC/VGT ingestion, L7/L8, B2/B3 and formal conformance are open.
+
 ## Vcorplus-20M v1
 
 **20 triệu từ tiếng Việt đã tách từ**, do **Dai-Long Ngo-Hoàng (Long Ngo)** phát triển. Bản 1.0.0 gồm 380.202 đoạn từ 98.125 tài liệu nguồn, tổng cộng 980.211 câu do VnCoreNLP xác định. Toàn bộ dữ liệu nằm trong kho, ở định dạng JSONL UTF-8 nén gzip. Đọc hoặc kiểm tra số liệu chỉ cần Python 3.11 trở lên.
