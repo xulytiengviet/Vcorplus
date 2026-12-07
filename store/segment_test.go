@@ -300,7 +300,10 @@ func TestEmptySegment(t *testing.T) {
 	if s.Len() != 0 {
 		t.Errorf("an empty segment reports %d documents", s.Len())
 	}
-	for range s.All() {
+	for _, err := range s.All() {
+		if err != nil {
+			t.Fatalf("reading the empty segment: %v", err)
+		}
 		t.Fatal("All yielded a document from an empty segment")
 	}
 }

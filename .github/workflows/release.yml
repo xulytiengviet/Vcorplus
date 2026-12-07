@@ -93,7 +93,8 @@ jobs:
           mkdir -p "$dist"
           ldflags="-s -w -X main.version=${VERSION}"
           go build -trimpath -ldflags "$ldflags" -o "${dist}/gao${ext}" ./cmd/gao
-          cp LICENSE README.md "$dist/"
+          cp LICENSE "$dist/"
+          cp README.gao.md "$dist/README.md"
           echo "DIST=$dist" >> "$GITHUB_ENV"
           echo "ARTIFACT=$name" >> "$GITHUB_ENV"
 
