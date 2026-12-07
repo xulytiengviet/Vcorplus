@@ -99,7 +99,9 @@ jobs:
       - name: FIFO recovery regression (50 repetitions)
         env:
           CGO_ENABLED: "1"
-        run: go test -race ./crawl -run '^(TestBacklogHeadIsABarrierAcrossRecovery|TestTheHeldPartsGoUpWhenTheHubComesBack)
+        run: go test -race ./crawl -run '^(TestBacklogHeadIsABarrierAcrossRecovery|TestTheHeldPartsGoUpWhenTheHubComesBack)$' -count=50
+      - name: Test under -race
+        env:
           CGO_ENABLED: "1"
         run: go test -race ./...
 
