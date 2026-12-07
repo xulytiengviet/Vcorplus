@@ -1,0 +1,354 @@
+{
+  "profile": "Vcorplus academic landscape",
+  "as_of": "2026-12-07",
+  "scope": "Selected narrative review of written Vietnamese NLP, 2006–2026; not systematic/exhaustive",
+  "author": "Dai-Long Ngo-Hoàng (Long Ngo)",
+  "code_license": "MIT",
+  "open9_contract": "corpus20/open9.json",
+  "source_roles": [
+    {
+      "id": "CLC-VTB",
+      "role": "historical annotated corpus, external reference",
+      "words": 5501225,
+      "sentences": 201594,
+      "ingested": false
+    },
+    {
+      "id": "CLC-VCor",
+      "role": "historical large corpus, external reference",
+      "words": 346454533,
+      "sentences": 17095994,
+      "domains": 42,
+      "ingested": false
+    },
+    {
+      "id": "VGT-20M",
+      "role": "proposed gold corpus; supplied report not independently verified",
+      "ingested": false
+    },
+    {
+      "id": "Vcorplus-20M-v1",
+      "role": "published automatic segmentation corpus; not gold",
+      "words": 20000000,
+      "ingested": true
+    },
+    {
+      "id": "PAP_NER",
+      "role": "separate linked domain benchmark; local uploaded inputs evaluated previously; Zenodo byte identity not confirmed",
+      "ingested": false
+    }
+  ],
+  "references": [
+    {
+      "id": 0,
+      "label": "CLC (2016)",
+      "title": "Thống kê và khai thác kho ngữ liệu tiếng Việt",
+      "url": "https://www.clc.hcmus.edu.vn/?page_id=1507"
+    },
+    {
+      "id": 1,
+      "label": "Nguyen et al. (2009)",
+      "title": "Building a Large Syntactically-Annotated Corpus of Vietnamese",
+      "url": "https://aclanthology.org/W09-3035/"
+    },
+    {
+      "id": 2,
+      "label": "Universal Dependencies",
+      "title": "UD Vietnamese-VTB",
+      "url": "https://universaldependencies.org/treebanks/vi_vtb/"
+    },
+    {
+      "id": 3,
+      "label": "Vu et al. (2018)",
+      "title": "VnCoreNLP",
+      "url": "https://aclanthology.org/N18-5012/"
+    },
+    {
+      "id": 4,
+      "label": "Nguyen & Nguyen (2020)",
+      "title": "PhoBERT",
+      "url": "https://aclanthology.org/2020.findings-emnlp.92/"
+    },
+    {
+      "id": 5,
+      "label": "Nguyen & Nguyen (2021)",
+      "title": "PhoNLP",
+      "url": "https://aclanthology.org/2021.naacl-demos.1/"
+    },
+    {
+      "id": 6,
+      "label": "Doan et al. (2021)",
+      "title": "PhoMT",
+      "url": "https://aclanthology.org/2021.emnlp-main.369/"
+    },
+    {
+      "id": 7,
+      "label": "ViT5 (2022)",
+      "title": "Pretrained Text-to-Text Transformer for Vietnamese Language Generation",
+      "url": "https://aclanthology.org/2022.naacl-srw.18/"
+    },
+    {
+      "id": 8,
+      "label": "Huynh et al. (2022)",
+      "title": "ViNLI",
+      "url": "https://aclanthology.org/2022.coling-1.339/"
+    },
+    {
+      "id": 9,
+      "label": "UIT-ViQuAD (2020)",
+      "title": "A Vietnamese Dataset for Evaluating Machine Reading Comprehension",
+      "url": "https://aclanthology.org/2020.coling-main.233/"
+    },
+    {
+      "id": 10,
+      "label": "PhoNER_COVID19 (2021)",
+      "title": "COVID-19 Named Entity Recognition for Vietnamese",
+      "url": "https://aclanthology.org/2021.naacl-main.173/"
+    },
+    {
+      "id": 11,
+      "label": "PhoGPT",
+      "title": "Generative Pre-training for Vietnamese",
+      "url": "https://arxiv.org/abs/2311.02945"
+    },
+    {
+      "id": 12,
+      "label": "La et al. (2026)",
+      "title": "PAP_NER",
+      "url": "https://doi.org/10.1371/journal.pone.0353166"
+    },
+    {
+      "id": 13,
+      "label": "Tran et al. (2026)",
+      "title": "Natural language processing and computational linguistics for Vietnamese: A comprehensive review",
+      "url": "https://doi.org/10.1016/j.eswa.2026.132696"
+    },
+    {
+      "id": 14,
+      "label": "Underthesea",
+      "title": "NLP Vietnamese progress",
+      "url": "https://github.com/undertheseanlp/NLP-Vietnamese-progress"
+    },
+    {
+      "id": 15,
+      "label": "Unicode",
+      "title": "UAX #15",
+      "url": "https://unicode.org/reports/tr15/"
+    },
+    {
+      "id": 16,
+      "label": "Gạo",
+      "title": "Vietnamese data processing",
+      "url": "https://github.com/tamnd/gao"
+    }
+  ],
+  "timeline": [
+    {
+      "period": "2006–2010",
+      "title": "Tài nguyên nền",
+      "summary": "VLSP, VietTreebank, word/POS/syntax",
+      "references": [
+        1
+      ]
+    },
+    {
+      "period": "2011–2016",
+      "title": "Ngữ liệu & thống kê",
+      "summary": "CLC VTB/VCor: dữ liệu và tần suất; nghiên cứu ngữ liệu quy mô lớn",
+      "references": [
+        0
+      ]
+    },
+    {
+      "period": "2017–2019",
+      "title": "Pipeline",
+      "summary": "VnCoreNLP, UD; các bộ công cụ tái sử dụng",
+      "references": [
+        2,
+        3
+      ]
+    },
+    {
+      "period": "2020–2022",
+      "title": "Transformer & benchmark",
+      "summary": "PhoBERT, PhoNLP, PhoMT, ViT5, ViNLI, UIT-ViQuAD, PhoNER_COVID19",
+      "references": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "period": "2023–2025",
+      "title": "AI tạo sinh",
+      "summary": "PhoGPT; nghiên cứu LLM tiếng Việt",
+      "references": [
+        11
+      ]
+    },
+    {
+      "period": "2026",
+      "title": "Hạ tầng chuyên miền",
+      "summary": "PAP_NER; khảo sát tổng quan NLP 68 bộ dữ liệu / 14 nhóm tác vụ (theo abstract)",
+      "references": [
+        12,
+        13
+      ]
+    },
+    {
+      "period": "2026+",
+      "title": "Vcorplus",
+      "summary": "Đề xuất registry, Open-9 và benchmark tái lập; không tuyên bố tiên phong tuyệt đối",
+      "references": []
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Unicode & mã hóa",
+      "prior": "UTF-8 XML của CLC; Unicode NFC; Gạo",
+      "gap": "Mã cũ, dấu tổ hợp, khả năng truy nguyên sau chuẩn hóa",
+      "evidence": "NFC + hash + provenance trong v1; audit đã lưu",
+      "status": "Có bằng chứng",
+      "gate": "100% NFC; test idempotence; lưu offset nguồn và bản gốc; kiểm thử TCVN3/VNI",
+      "artifact": "corpus20/DATASET.md",
+      "references": [
+        0,
+        15,
+        16
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Hệ chữ & ngôn ngữ",
+      "prior": "Gạo; nhận diện tiếng Việt; Unicode script",
+      "gap": "Văn bản pha tiếng, Hán/Nôm, ngoại ngữ, chính tả nhiễu",
+      "evidence": "Lọc tiếng Việt; chưa có span script/LID gold",
+      "status": "Một phần",
+      "gate": "Macro-F1 LID/script trên tập nhiễu độc lập; nhãn mixed/unknown; không suy Nôm từ Han",
+      "artifact": "corpus20/open9.json",
+      "references": [
+        15,
+        16
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Tách âm tiết, token & từ",
+      "prior": "CLC VCor; VietTreebank; UD VTB; VnCoreNLP",
+      "gap": "Không đồng nhất định nghĩa từ/tiếng; lệch miền, tokenizer LLM",
+      "evidence": "20M từ tự động; UD VTB word-span F1 85,28% dev / 94,17% test",
+      "status": "Đã đo",
+      "gate": "Cùng scorer, cùng split, đo OOV và miền; tách rõ âm tiết/từ/subword; thêm test độc lập",
+      "artifact": "data/v1/word-boundaries.json",
+      "references": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Từ loại & hình thái",
+      "prior": "CLC VTB; UD UPOS; PhoNLP",
+      "gap": "Tagset CLC/VLSP/UD không tương đương; thiếu gold đa miền",
+      "evidence": "20M chưa có POS; PAP_NER có cột POS nguồn, chưa đánh giá",
+      "status": "Một phần",
+      "gate": "Mapping có phiên bản, giữ nhãn nguồn; macro-F1/per-tag, kappa và gold độc lập",
+      "artifact": "pap_ner/registry.json",
+      "references": [
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Cú pháp",
+      "prior": "VietTreebank, UD VTB, VnCoreNLP, PhoNLP",
+      "gap": "Lệch miền tin tức; thiếu annotation cú pháp trên 20M",
+      "evidence": "UD VTB tham chiếu; chưa có parser benchmark v1; chunk PAP không phải dependency",
+      "status": "Chưa nghiệm thu",
+      "gate": "UAS/LAS theo UD; kiểm tra cây, root, cycle; đối sánh cùng test",
+      "artifact": "corpus20/open9.json",
+      "references": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": 6,
+      "name": "NER & liên kết thực thể",
+      "prior": "CLC VTB; PhoNLP; PhoNER_COVID19; PAP_NER",
+      "gap": "Schema chung không đủ cho pháp lý; khó nhận diện VBPL dài; linking thiếu",
+      "evidence": "PAP_NER registry + gazetteer train-only F1 91,78%; PhoBERT-CRF paper 97,95%; chưa đạt",
+      "status": "Đã đo một miền",
+      "gate": "Xác minh Zenodo/scorer; split độc lập; đo strict micro/macro F1, linking NIL, VBPL; đối sánh neural",
+      "artifact": "pap_ner/registry.json",
+      "references": [
+        5,
+        10,
+        12
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Ngữ nghĩa",
+      "prior": "ViNLI; UIT-ViQuAD; ViT5",
+      "gap": "Thiếu lớp nghĩa gắn span, vai nghĩa, phủ định và quan hệ diễn ngôn thống nhất",
+      "evidence": "Chưa có semantic gold trong 20M",
+      "status": "Chưa nghiệm thu",
+      "gate": "Schema semantic versioned; IAA; NLI accuracy/macro-F1; QA EM/F1; SRL F1",
+      "artifact": "corpus20/open9.json",
+      "references": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Căn chỉnh & chuyển ngữ",
+      "prior": "PhoMT; nghiên cứu song ngữ CLC",
+      "gap": "Thiếu alignment thống nhất, phiên bản và mapping Quốc ngữ/CVNSS4.0/Nôm",
+      "evidence": "Chưa có alignment gold; adapter CVNSS4.0 là định hướng",
+      "status": "Chưa nghiệm thu",
+      "gate": "Round-trip trên phạm vi khả nghịch; span alignment F1; chrF/COMET cho dịch; ghi lỗi không ánh xạ",
+      "artifact": "corpus20/open9.json",
+      "references": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Đóng gói huấn luyện & đánh giá",
+      "prior": "PhoBERT, ViT5, PhoGPT; các kho task-specific",
+      "gap": "Dữ liệu raw khác instruction; leakage và license; thiếu task formatter chung",
+      "evidence": "JSONL.GZ 81 shard, split và audit; PAP_NER registry; chưa có SFT/DPO gold",
+      "status": "Một phần",
+      "gate": "Rebuild hash, schema validation, contamination check; tokenizer fertility; task-specific eval",
+      "artifact": "data/v1/manifest.json",
+      "references": [
+        4,
+        7,
+        11,
+        13
+      ]
+    }
+  ],
+  "limitations": [
+    "Not a systematic literature review; references are selected examples, not exhaustive.",
+    "CLC VTB differs from VLSP VietTreebank and UD Vietnamese-VTB.",
+    "VGT-20M reported metrics lack matched artifacts; do not pool datasets or label v1 GOLD.",
+    "No common nine-layer model benchmark or cross-layer performance improvement has been demonstrated.",
+    "Existing PAP_NER result is a train-only gazetteer baseline, not a PhoBERT-CRF reproduction."
+  ]
+}
