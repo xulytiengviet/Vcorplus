@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xulytiengviet.github.io/Vcorplus/schemas/vlir-2.0.schema.json",
+  "title": "VLIR core profile 2.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "enum": [
+        "vi",
+        "und",
+        "mul"
+      ]
+    },
+    "script": {
+      "enum": [
+        "Latn",
+        "Hani",
+        "Zyyy",
+        "Zzzz"
+      ]
+    },
+    "normalization": {
+      "const": "NFC"
+    },
+    "offset_unit": {
+      "const": "unicode_codepoint"
+    },
+    "text": {
+      "type": "string"
+    },
+    "source_payload": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "dev",
+        "validation",
+        "test",
+        "unspecified"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_revision",
+        "license",
+        "source_locator",
+        "sha256"
+      ]
+    },
+    "annotations": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "form": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "form",
+              "start",
+              "end"
+            ]
+          }
+        },
+        "pos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "token_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "namespace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "token_id",
+              "namespace",
+              "tag"
+            ]
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "token_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "head_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "relation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "token_id",
+              "head_id",
+              "relation"
+            ]
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "namespace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "namespace",
+              "type"
+            ]
+          }
+        },
+        "semantics": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "alignments": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "tokens",
+        "pos",
+        "dependencies",
+        "entities",
+        "semantics",
+        "alignments"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "document_id",
+    "language",
+    "script",
+    "normalization",
+    "offset_unit",
+    "text",
+    "source_payload",
+    "split",
+    "provenance",
+    "annotations"
+  ]
+}
