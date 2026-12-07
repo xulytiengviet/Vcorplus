@@ -427,14 +427,20 @@ func (s *Sink) drain() {
 		}
 		s.held = s.held[1:]
 		s.heldBytes -= u.file.Bytes
+		s.stats.held.Store(int64(len(s.held)))
+		s.stats.heldBytes.Store(s.heldBytes)
 	}
 }
 
-// attempt pushes a part and holds it where it is if that does not work.
+// attempt pushes a part only when all older uploads have been accepted.
+// A failed drain leaves a head-of-line barrier: even if the hub recovers
+// immediately afterwards, a newer part must not overtake the held head.
 func (s *Sink) attempt(u upload) {
-	if err := s.upload(u); err == nil {
-		return
-	} else if len(s.held) == 0 {
+	if len(s.held) == 0 {
+		err := s.upload(u)
+		if err == nil {
+			return
+		}
 		// Said once, on the first refusal, with the hub's own reason on it. The
 		// rest are counted rather than printed, because a hub that is refusing
 		// everything would otherwise write a line per part until the disk it is
