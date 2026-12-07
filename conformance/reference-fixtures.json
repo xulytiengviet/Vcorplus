@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "status": "reference-preview",
+  "scope": "In-isolate execution of the same JS function definitions written to core/vlir.mjs; not Node CI, not full corpus or formal conformance",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "name": "PAP source round-trip including CRLF and opaque fifth column",
+      "pass": true
+    },
+    {
+      "name": "PAP entity surface",
+      "pass": true
+    },
+    {
+      "name": "PAP orphan I strict reject",
+      "pass": true
+    },
+    {
+      "name": "PAP orphan I repair recorded",
+      "pass": true
+    },
+    {
+      "name": "PAP malformed row rejected",
+      "pass": true
+    },
+    {
+      "name": "PAP blank rejected",
+      "pass": true
+    },
+    {
+      "name": "PAP unknown primary tag rejected",
+      "pass": true
+    },
+    {
+      "name": "UD basic source round-trip",
+      "pass": true
+    },
+    {
+      "name": "UD tree root",
+      "pass": true
+    },
+    {
+      "name": "UD unsupported multiword rejected",
+      "pass": true
+    },
+    {
+      "name": "UD cycle rejected",
+      "pass": true
+    },
+    {
+      "name": "UD missing head rejected",
+      "pass": true
+    },
+    {
+      "name": "NFC decomposed form",
+      "pass": true
+    },
+    {
+      "name": "Non-BMP codepoint offset",
+      "pass": true
+    },
+    {
+      "name": "Unpaired surrogate rejected",
+      "pass": true
+    },
+    {
+      "name": "Bad provenance hash rejected",
+      "pass": true
+    },
+    {
+      "name": "Token surface mismatch rejected",
+      "pass": true
+    },
+    {
+      "name": "Duplicate token ID rejected",
+      "pass": true
+    },
+    {
+      "name": "Unsupported semantic annotation rejected",
+      "pass": true
+    },
+    {
+      "name": "Bad split rejected",
+      "pass": true
+    }
+  ]
+}
