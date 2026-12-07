@@ -36,7 +36,7 @@ Audit lưu PASS, 0 ID trùng, 0 tài liệu qua nhiều split, 0 câu >=10 từ 
 | Nguồn | Vai trò/đóng góp và giới hạn so sánh |
 |---|---|
 | [Universal Dependencies contributors. (n.d.). UD Vietnamese-VTB [Data set]. GitHub.](https://github.com/UniversalDependencies/UD_Vietnamese-VTB) | Treebank cú pháp có chú giải; cung cấp benchmark; không phải nguồn 20M. |
-| [Nguyen, D. Q., Vu, T., & Nguyen, A. T. (2018). VnCoreNLP: A Vietnamese natural language processing toolkit [Computer software]. GitHub.](https://github.com/vncorenlp/VnCoreNLP) | Tách từ, POS, NER, dependency; Vcorplus v1 dùng tách từ, không phải thuật toán mới. |
+| [Vu, T., Nguyen, D. Q., Nguyen, D. Q., Dras, M., & Johnson, M. (2018). VnCoreNLP: A Vietnamese natural language processing toolkit [Computer software]. GitHub.](https://github.com/vncorenlp/VnCoreNLP) | Tách từ, POS, NER, dependency; Vcorplus v1 dùng tách từ, không phải thuật toán mới. |
 | [Underthesea NLP. (n.d.). Underthesea [Computer software]. GitHub.](https://github.com/undertheseanlp/underthesea) | NLP tiếng Việt; UVW là nguồn Wikipedia chủ đạo, không đánh đồng toolkit với dataset. |
 | [Nguyen, T. (n.d.). Gạo [Computer software]. GitHub.](https://github.com/tamnd/gao) | LID, PII, MinHash; mã được kế thừa, không nhận là đóng góp nguyên bản. |
 | [minhqnd. (n.d.). Vietnamese-data [Data collection]. GitHub.](https://github.com/minhqnd/vietnamese-data) | Nguồn tham khảo; không nhập vào v1 vì provenance/giấy phép chưa đủ. |
