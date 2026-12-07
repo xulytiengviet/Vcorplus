@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "id": "PAP_NER",
+  "domain": "vi-administration",
+  "dataset_doi": "10.5281/zenodo.18044019",
+  "dataset_url": "https://zenodo.org/records/18044019",
+  "paper_doi": "10.1371/journal.pone.0353166",
+  "authors": [
+    "Dinh-Dien La",
+    "Tien-Bang Tran",
+    "Ngoc-Huy Du",
+    "Ngoc-Hung Dang",
+    "Trung-Nghia Phung",
+    "Van-Khanh Tran"
+  ],
+  "data_license": "CC-BY-4.0",
+  "code_license": "MIT",
+  "integration_developer": "Dai-Long Ngo-Hoàng (Long Ngo)",
+  "input_origin": "user-uploaded files; Zenodo byte identity not independently verified",
+  "format": {
+    "columns": [
+      "word",
+      "pos",
+      "chunk",
+      "ner_primary",
+      "additional_uninterpreted"
+    ],
+    "ner_column_index_zero_based": 3,
+    "separator": "whitespace",
+    "sentence_boundary": "blank line",
+    "labels": [
+      "CQ",
+      "VBPL",
+      "ĐT",
+      "NG",
+      "SL"
+    ]
+  },
+  "split_policy": "preserve upstream train/dev/test; no test training; separate from Vcorplus-20M",
+  "splits": {
+    "train": {
+      "filename": "train_data.txt",
+      "sentences": 142218,
+      "tokens": 3222134,
+      "entities": 163447,
+      "invalid_bio_transitions": 0,
+      "duplicate_sentences": 118271,
+      "bytes": 64502223,
+      "sha256": "46415fc40e88c3a415a2ee4404bfa39e8a54f8e2cc936a9abb204cb18c323ff1",
+      "by_type": {
+        "CQ": 48418,
+        "VBPL": 23827,
+        "ĐT": 52500,
+        "NG": 27642,
+        "SL": 11060
+      },
+      "fifth_column_non_O": 450
+    },
+    "dev": {
+      "filename": "dev_data.txt",
+      "sentences": 10305,
+      "tokens": 245451,
+      "entities": 21383,
+      "invalid_bio_transitions": 0,
+      "duplicate_sentences": 3479,
+      "bytes": 5065759,
+      "sha256": "e4f7875b0ac5b319f36b3a203f670bb2bee55f1c551674a611113f530fee82ab",
+      "by_type": {
+        "CQ": 7186,
+        "VBPL": 867,
+        "ĐT": 7322,
+        "NG": 3984,
+        "SL": 2024
+      },
+      "fifth_column_non_O": 93
+    },
+    "test": {
+      "filename": "test_data.txt",
+      "sentences": 10278,
+      "tokens": 243616,
+      "entities": 20979,
+      "invalid_bio_transitions": 2,
+      "duplicate_sentences": 3334,
+      "bytes": 5031951,
+      "sha256": "1fe8b2992b00bec2457d96c20831421e7a6b9fe5b3b62320f9d0efd1217bde2a",
+      "by_type": {
+        "CQ": 7311,
+        "VBPL": 828,
+        "ĐT": 7179,
+        "NG": 4021,
+        "SL": 1640
+      },
+      "fifth_column_non_O": 101
+    }
+  },
+  "overlap_unique_exact_sentences": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 3303
+  },
+  "paper": {
+    "table2_entities": 205807,
+    "table2_sentences": 162801,
+    "kappa": 0.85,
+    "table7_reported": [
+      {
+        "model": "BiLSTM+CRF",
+        "micro_f1": 95.94,
+        "macro_f1": 96.85,
+        "latency_ms": 15.2,
+        "footprint": "45 MB"
+      },
+      {
+        "model": "XLM-RoBERTa",
+        "micro_f1": 95.43,
+        "macro_f1": 96,
+        "latency_ms": 46.8,
+        "footprint": "1.12 GB"
+      },
+      {
+        "model": "PhoBERT Softmax",
+        "micro_f1": 97.51,
+        "macro_f1": 97.41,
+        "latency_ms": 42.5,
+        "footprint": "540 MB"
+      },
+      {
+        "model": "PhoBERT-CRF",
+        "micro_f1": 97.95,
+        "macro_f1": 98.22,
+        "latency_ms": 44.1,
+        "footprint": "542 MB"
+      },
+      {
+        "model": "Electra",
+        "micro_f1": 95.63,
+        "macro_f1": 97.99,
+        "latency_ms": 41.3,
+        "footprint": "440 MB"
+      }
+    ],
+    "phobert_crf_per_type_f1": {
+      "CQ": 97.75,
+      "VBPL": 97.09,
+      "ĐT": 97.2,
+      "NG": 99.94,
+      "SL": 97.64
+    }
+  },
+  "local_benchmark": {
+    "method": "train-only case-sensitive longest-span gazetteer; majority entity type; orphan I treated as new span; exact type and token boundaries",
+    "lexicon_size": 2925,
+    "baseline": {
+      "dev": {
+        "micro": {
+          "tp": 19735,
+          "predicted": 21826,
+          "gold": 21383,
+          "precision": 0.9041968294694401,
+          "recall": 0.9229294299209653,
+          "f1": 0.9134671017612072
+        },
+        "macro_f1": 0.8426726773036382,
+        "per_type": {
+          "CQ": {
+            "tp": 6757,
+            "predicted": 6884,
+            "gold": 7186,
+            "precision": 0.9815514235909355,
+            "recall": 0.9403005844698024,
+            "f1": 0.9604832977967306
+          },
+          "VBPL": {
+            "tp": 535,
+            "predicted": 929,
+            "gold": 867,
+            "precision": 0.5758880516684607,
+            "recall": 0.6170703575547867,
+            "f1": 0.5957683741648107
+          },
+          "ĐT": {
+            "tp": 7074,
+            "predicted": 7395,
+            "gold": 7322,
+            "precision": 0.9565922920892495,
+            "recall": 0.9661294728216334,
+            "f1": 0.9613372290548345
+          },
+          "NG": {
+            "tp": 3897,
+            "predicted": 5146,
+            "gold": 3984,
+            "precision": 0.7572872133696075,
+            "recall": 0.9781626506024096,
+            "f1": 0.8536692223439212
+          },
+          "SL": {
+            "tp": 1472,
+            "predicted": 1472,
+            "gold": 2024,
+            "precision": 1,
+            "recall": 0.7272727272727273,
+            "f1": 0.8421052631578947
+          }
+        }
+      },
+      "test": {
+        "micro": {
+          "tp": 19524,
+          "predicted": 21564,
+          "gold": 20979,
+          "precision": 0.9053978853644964,
+          "recall": 0.9306449306449306,
+          "f1": 0.9178478245539807
+        },
+        "macro_f1": 0.8449034681212936,
+        "per_type": {
+          "CQ": {
+            "tp": 6931,
+            "predicted": 7068,
+            "gold": 7311,
+            "precision": 0.9806168647425014,
+            "recall": 0.9480235261934072,
+            "f1": 0.9640447875373809
+          },
+          "VBPL": {
+            "tp": 512,
+            "predicted": 871,
+            "gold": 828,
+            "precision": 0.5878300803673938,
+            "recall": 0.6183574879227053,
+            "f1": 0.6027074749852854
+          },
+          "ĐT": {
+            "tp": 6955,
+            "predicted": 7291,
+            "gold": 7179,
+            "precision": 0.9539157865862021,
+            "recall": 0.9687978827134699,
+            "f1": 0.9612992398064962
+          },
+          "NG": {
+            "tp": 3948,
+            "predicted": 5156,
+            "gold": 4021,
+            "precision": 0.7657098525989139,
+            "recall": 0.9818453121114151,
+            "f1": 0.8604118993135011
+          },
+          "SL": {
+            "tp": 1178,
+            "predicted": 1178,
+            "gold": 1640,
+            "precision": 1,
+            "recall": 0.7182926829268292,
+            "f1": 0.8360539389638041
+          }
+        }
+      }
+    },
+    "environment": "Python 3.13.5 Linux x86_64",
+    "latency_not_comparable": true
+  },
+  "limitations": [
+    "Paper Table 2 counts B-tags; 2 orphan I-SL on test make local span count 205809.",
+    "644 non-O fifth-column labels; ignored as paper uses column 4; do not infer semantics.",
+    "3303 distinct exact sentences shared dev/test; no train overlap by exact word sequence only; near-duplicates unknown.",
+    "Paper macro F1 values transcribed as published; not necessarily arithmetic mean of displayed per-class F1.",
+    "Local raw files not redistributed; use official Zenodo download and verify hashes. No raw data merged into v1."
+  ]
+}
