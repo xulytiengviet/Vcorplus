@@ -1,0 +1,86 @@
+{
+  "name": "Vcorplus Open-9",
+  "version": "1.1.0-draft",
+  "dataset_version": "1.0.0",
+  "scope": "vi-Latn; mixed text possible; no claim of ISO certification",
+  "status_meaning": {
+    "verified-by-published-audit": "Evidence from published audit, not independent rerun",
+    "measured": "Published automatic measurement, not gold",
+    "partial": "Some functions exist; gate incomplete",
+    "planned": "Not published"
+  },
+  "layers": [
+    {
+      "id": 1,
+      "name": "Encoding & Unicode",
+      "reference": "ISO/IEC 10646; UAX #15",
+      "status": "verified-by-published-audit",
+      "evidence": "NFC; SHA-256 trên text; giữ provenance; không tuyên bố bảo toàn byte nguyên bản.",
+      "gate": "Kiểm tra lại NFC, hash, đối chiếu bản nguồn; không NFKC mặc định."
+    },
+    {
+      "id": 2,
+      "name": "Script & language identification",
+      "reference": "ISO 15924; BCP 47",
+      "status": "partial",
+      "evidence": "Gạo LID/lọc tiếng Việt; chưa có nhãn script từng span.",
+      "gate": "Đánh giá LID/script theo span, cho phép unknown và mixed; không suy Hán/Nôm chỉ từ Han."
+    },
+    {
+      "id": 3,
+      "name": "Tokenization & segmentation",
+      "reference": "ISO 24611-1:2025 (MAF), tham chiếu",
+      "status": "measured",
+      "evidence": "20M token từ tự động; RDRsegmenter; F1 VTB dev/test.",
+      "gate": "Span trên Unicode code point NFC, gold độc lập, tách token và word-form."
+    },
+    {
+      "id": 4,
+      "name": "Morphosyntactic tagging",
+      "reference": "ISO 24611-1:2025; UD UPOS",
+      "status": "planned",
+      "evidence": "Chưa phát hành POS cho 20M.",
+      "gate": "Định nghĩa ánh xạ VLSP/UPOS; macro-F1, per-tag F1; kiểm định nhãn hiếm."
+    },
+    {
+      "id": 5,
+      "name": "Syntactic structure",
+      "reference": "Universal Dependencies; CoNLL-U",
+      "status": "planned",
+      "evidence": "VTB dev/test chỉ dùng làm benchmark ranh giới từ.",
+      "gate": "UAS/LAS trên gold độc lập; kiểm tra cây, root và chu trình."
+    },
+    {
+      "id": 6,
+      "name": "Named entities & linking",
+      "reference": "ISO 24617-9 (tham chiếu); Wikidata QID",
+      "status": "planned",
+      "evidence": "Không có NER/EL gold cho 20M.",
+      "gate": "Entity span/type F1; linking accuracy, NIL, phiên bản gazetteer."
+    },
+    {
+      "id": 7,
+      "name": "Semantic annotation",
+      "reference": "ISO 24617-6 (SemAF); GB/T 44217.6-2024 (tham chiếu)",
+      "status": "planned",
+      "evidence": "Không có nhãn ngữ nghĩa.",
+      "gate": "Namespace/schema version; provenance từng annotation; inter-annotator agreement."
+    },
+    {
+      "id": 8,
+      "name": "Alignment & transfer",
+      "reference": "ISO/TC 37/SC 4 (khung tham chiếu); TMX",
+      "status": "planned",
+      "evidence": "Không có cặp dịch/alignment đã kiểm định.",
+      "gate": "ID hai chiều, span, confidence, đánh giá alignment; Hán/Nôm opt-in ngoài v1."
+    },
+    {
+      "id": 9,
+      "name": "Training signal packaging",
+      "reference": "JSONL; dataset card; split contract nội bộ",
+      "status": "partial",
+      "evidence": "JSONL train/dev/test (tên thực tế validation); chưa có SFT/RLHF gold.",
+      "gate": "Giữ group split, license, task schema, model/tokenizer version; kiểm tra leakage."
+    }
+  ]
+}
